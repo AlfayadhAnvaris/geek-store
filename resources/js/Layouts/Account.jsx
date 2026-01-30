@@ -43,26 +43,22 @@ return(
 <div className="d-flex sb-sidenav-toggled" id="wrapper">
 <div className="bg-sidebar" id="sidebar-wrapper">
 
-<div className="sidebar-heading bg-light text-
-center">
+<div className="sidebar-heading bg-light text-center">
 
 <img src="/assets/images/logo.png" width={'23'}/>
 <strong> GEEK</strong> <small>STORE</small></div>
 <Sidebar />
 </div>
 <div id="page-content-wrapper">
-<nav className="navbar navbar-expand-lg navbar-light
-bg-light">
+<nav className="navbar navbar-expand-lg navbar-light bg-light">
 <div className="container-fluid">
 <button className="btn btn-success-dark"
 
-onClick={sidebarToggleHandler}><i className="fa fa-list-
-ul"></i></button>
+onClick={sidebarToggleHandler}><i className="fa fa-list-ul"></i></button>
 
 <div className="collapse navbar-collapse"
 id="navbarSupportedContent">
-<ul className="navbar-nav ms-auto mt-2
-mt-lg-0">
+<ul className="navbar-nav ms-auto mt-2mt-lg-0">
 <NavDropdown title={auth.user.name}
 className="fw-bold" id="basic-nav-dropdown">
 <NavDropdown.Item

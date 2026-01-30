@@ -19,6 +19,10 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    // app/Models/User.php
+protected $guard_name = 'web';
+
+
     protected $fillable = [
         'name',
         'email',

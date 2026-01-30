@@ -1,7 +1,7 @@
 //import React
 import React from "react";
 //import Link
-import { Link } from '@inertiajs/inertia';
+import { Link } from '@inertiajs/react';
 export default function Pagination({links, align}) {
 return (
 <>
