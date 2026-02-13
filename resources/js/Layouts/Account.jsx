@@ -1,80 +1,87 @@
-//import React
-import React, {useState} from 'react';
+// import React
+import React, { useState } from "react";
 
-225
-//import component bootstrap
-import { NavDropdown } from 'react-bootstrap';
-//import usePage
-import { usePage } from '@inertiajs/react';
-//import inertia adapter
-import { Inertia } from '@inertiajs/inertia';
-//import Sidebar
-import Sidebar from '../Components/Sidebar';
-export default function LayoutAccount ({children}) {
-//get props auth
-const { auth } = usePage().props
-//state toggle
-const [sidebarToggle, setSidebarToggle] = useState(false);
-//function toggle hanlder
-const sidebarToggleHandler = (e) => {
-e.preventDefault();
-if(!sidebarToggle) {
-//add class on body
-document.body.classList.add('sb-sidenav-toggled');
-//set state "sidebarToggle" to true
-setSidebarToggle(true);
-} else {
-//remove class on body
-document.body.classList.remove('sb-sidenav-toggled');
-//set state "sidebarToggle" to false
-setSidebarToggle(false);
-}
-}
-//function logout
-const logoutHandler = async (e) => {
-e.preventDefault();
-Inertia.post('/logout');
-}
+// import bootstrap component
+import { NavDropdown } from "react-bootstrap";
 
+// import inertia hooks
+import { usePage, router } from "@inertiajs/react";
 
+// import Sidebar
+import Sidebar from "../Components/Sidebar";
 
-return(
-<>
-<div className="d-flex sb-sidenav-toggled" id="wrapper">
-<div className="bg-sidebar" id="sidebar-wrapper">
+export default function LayoutAccount({ children }) {
 
-<div className="sidebar-heading bg-light text-center">
+    // get auth from inertia props
+    const { auth } = usePage().props;
 
-<img src="/assets/images/logo.png" width={'23'}/>
-<strong> GEEK</strong> <small>STORE</small></div>
-<Sidebar />
-</div>
-<div id="page-content-wrapper">
-<nav className="navbar navbar-expand-lg navbar-light bg-light">
-<div className="container-fluid">
-<button className="btn btn-success-dark"
+    // sidebar toggle state
+    const [sidebarToggle, setSidebarToggle] = useState(false);
 
-onClick={sidebarToggleHandler}><i className="fa fa-list-ul"></i></button>
+    // toggle sidebar handler
+    const sidebarToggleHandler = (e) => {
+        e.preventDefault();
 
-<div className="collapse navbar-collapse"
-id="navbarSupportedContent">
-<ul className="navbar-nav ms-auto mt-2mt-lg-0">
-<NavDropdown title={auth.user.name}
-className="fw-bold" id="basic-nav-dropdown">
-<NavDropdown.Item
-onClick={logoutHandler}><i className="fa fa-sign-out-alt me-2"></i>
-Logout</NavDropdown.Item>
-</NavDropdown>
+        document.body.classList.toggle("sb-sidenav-toggled");
+        setSidebarToggle(!sidebarToggle);
+    };
 
-</ul>
-</div>
-</div>
-</nav>
-<div className="container-fluid">
-{children}
-</div>
-</div>
-</div>
-</>
-)
+    // logout handler
+    const logoutHandler = (e) => {
+        e.preventDefault();
+        router.post("/logout");
+    };
+
+    return (
+        <>
+            <div className="d-flex" id="wrapper">
+                {/* Sidebar */}
+                <div className="bg-sidebar" id="sidebar-wrapper">
+                    <div className="sidebar-heading bg-light text-center">
+                        <img src="/assets/images/logo.png" width="23" alt="Logo" />
+                        <strong> GEEK</strong> <small>STORE</small>
+                    </div>
+
+                    <Sidebar />
+                </div>
+
+                {/* Page Content */}
+                <div id="page-content-wrapper">
+                    <nav className="navbar navbar-expand-lg navbar-light bg-light">
+                        <div className="container">
+                            <button
+                                className="btn btn-success-dark"
+                                onClick={sidebarToggleHandler}
+                            >
+                                <i className="fa fa-list-ul"></i>
+                            </button>
+
+                            <div className="collapse navbar-collapse">
+                                <ul className="navbar-nav ms-auto mt-2 mt-lg-0">
+
+                                    {auth?.user && (
+                                        <NavDropdown
+                                            title={auth.user.name}
+                                            className="fw-bold"
+                                            id="basic-nav-dropdown"
+                                        >
+                                            <NavDropdown.Item onClick={logoutHandler}>
+                                                <i className="fa fa-sign-out-alt me-2"></i>
+                                                Logout
+                                            </NavDropdown.Item>
+                                        </NavDropdown>
+                                    )}
+
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div className="container-fluid">
+                        {children}
+                    </div>
+                </div>
+            </div>
+        </>
+    );
 }

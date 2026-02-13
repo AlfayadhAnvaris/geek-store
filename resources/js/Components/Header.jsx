@@ -2,56 +2,33 @@
 import React from "react";
 //import Link
 import { Link } from '@inertiajs/react';
-//import formatPrice
-import FormatPrice from '../Utils/FormatPrice';
-export default function CardProduct({ product }) {
+export default function Header() {
 return (
 <>
-<div className="col-md-6 mb-4 col-6">
-<Link href={`/products/${product.slug}`}
-className="text-dark text-decoration-none">
-<div className="card border-0 h-100 rounded-3
-shadow-sm product">
-<div className="card-image">
-{product.product_images.length > 0
-? <img
-src={product.product_images[0].image} className="w-100 rounded-top" />
-: <img src="/assets/images/image.png"
-className="w-100 rounded-top" />
-}
-</div>
 
-<div className="card-body h-100">
+<nav className="navbar-expand-md navbar-dark fixed-top bg-
+green shadow">
 
-<h6 className="card-title text-center title-
-book">{product.title}</h6>
+<div className="container">
+<div className="row justify-content-center">
+<div className="col-md-8">
 
-<div className="colors mt-4">
-<i>Available Colors</i>
-<div className="mt-2">
-{product.product_images.map((color,
-index) => (
-<img src={color.color.image}
-key={index} width={'20'} className="rounded-circle me-2 shadow-sm" />
-))}
-</div>
-</div>
-</div>
+<header className="d-flex flex-wrap align-
+items-center justify-content-center justify-content-md-between py-1">
 
-<div className="card-footer">
+<Link href="/" className="d-flex align-
+items-center col-md-12 mb-2 mb-md-0 text-white text-decoration-none">
 
-<div className="row justify-content-
-between">
-
-<div className="col-md-6 col-12 text-
-start final-price"><strong>Rp.
-
-{FormatPrice(product.product_sizes[0].price)}</strong></div>
-</div>
-</div>
-</div>
+<img src="/assets/images/logo.png"
+width="50" />
+<h5 className="mb-0"><strong>GEEK
+</strong> STORE</h5>
 </Link>
+</header>
 </div>
+</div>
+</div>
+</nav>
 </>
 )
 }

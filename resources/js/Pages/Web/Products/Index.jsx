@@ -1,0 +1,49 @@
+import React from "react";
+import LayoutWeb from "../../../Layouts/Web";
+import { Head, usePage } from "@inertiajs/react";
+import CardProduct from "../../../Shared/CardProduct";
+import Pagination from "../../../Shared/Pagination";
+
+export default function ProductIndex() {
+    const { products } = usePage().props;
+
+    return (
+        <>
+            <Head>
+                <title>Products - Geek Store - Where Developer Shopping</title>
+            </Head>
+
+            <LayoutWeb>
+                <div className="container mt-80 mb-5">
+                    <div className="fade-in">
+                        <div className="row justify-content-center">
+                            <div className="col-md-8">
+                                <div className="row justify-content-center">
+                                    <div className="col-md-12">
+                                        <div className="alert alert-warning border-0 shadow-sm rounded-3">
+                                            <strong>All Products</strong>
+                                        </div>
+                                    </div>
+
+                                    {products.data.map((product, index) => (
+                                        <CardProduct
+                                            key={index}
+                                            product={product}
+                                        />
+                                    ))}
+
+                                    <div className="col-md-12 mt-4 mb-5">
+                                        <Pagination
+                                            links={products.links}
+                                            align="center"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </LayoutWeb>
+        </>
+    );
+}

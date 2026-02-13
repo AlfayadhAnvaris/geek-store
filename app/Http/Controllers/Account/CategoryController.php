@@ -80,12 +80,10 @@ if ($request->file('image')) {
 //remove old image
 Storage::disk('local')->delete('public/categories/'.basename($category->
 image));
-
-
-//upload new image
+//upload new image  
 $image = $request->file('image');
 $image->storeAs('public/categories', $image->hashName());
-//update category with new image
+//update category with new imagephp
 $category->update([
 'image'=> $image->hashName(),
 'name' => $request->name,

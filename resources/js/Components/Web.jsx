@@ -4,7 +4,7 @@ import React from "react";
 import Header from '../Components/Header';
 //import menu component
 import Menu from '../Components/Menu';
-export default function LayoutWeb({children}) {
+export default function a({children}) {
 return(
 <>
 <Header />

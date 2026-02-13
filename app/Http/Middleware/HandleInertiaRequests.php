@@ -34,16 +34,27 @@ class HandleInertiaRequests extends Middleware
      * @return array<string, mixed>
      */
     public function share(Request $request): array
-    {
-        return array_merge(parent::share($request), [
-            //user authenticated
-            'auth' => [
-                'user' => $request->user(),
-                'permissions' => $request->user()
-                    ? $request->user()->getAllPermissions()->pluck('name')
-                    : [],
-            ],
+{
+    $user = $request->user();
 
-        ]);
-    }
+    return array_merge(parent::share($request), [
+        // authenticated user
+        'auth' => [
+            'user' => $user,
+            'permissions' => $user
+                ? $user->getPermissionArray()
+                : [],
+        ],
+
+        // carts
+        'dataCarts' => $user
+            ? [
+                'total' => \App\Models\Cart::where('user_id', $user->id)->count(),
+                'price' => \App\Models\Cart::where('user_id', $user->id)->sum('price'),
+                'weight' => \App\Models\Cart::where('user_id', $user->id)->sum('weight'),
+            ]
+            : null,
+    ]);
+}
+
 }

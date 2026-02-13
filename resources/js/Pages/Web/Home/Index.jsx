@@ -1,78 +1,90 @@
-//import React
+
 import React from "react";
-//import layout web
-import LayoutAccount from '../../../Layouts/Account';
-//import Head, usePage, Link
-import { Head, usePage, Link } from '@inertiajs/react';
-//import component slider
-import Slider from '../../../Components/Slider';
-//import component card category
-import CardCategory from '../../../Shared/CardCategory';
-//import component slider
-import CardProduct from '../../../Shared/CardProduct';
+import { Head, usePage, Link } from "@inertiajs/react";
+import Slider from "../../../Components/Slider";
+import CardCategory from "../../../Shared/CardCategory";
+import CardProduct from "../../../Shared/CardProduct";
+import LayoutWeb from "../../../Layouts/Web";
+
 export default function HomeIndex() {
-//destruct props "sliders", "categories", "products"
-const { sliders, categories, products } = usePage().props;
-return (
-<>
-<Head>
-<title>Geek Store - Where Developer Shopping</title>
-</Head>
-<LayoutAccount>
+  // destruct props dari Inertia
+  const { sliders = [], categories = [], products = [] } = usePage().props;
 
-<Slider sliders={sliders} />
-<div className="container mt-4 mb-5">
-<div className="fade-in">
-<div className="row justify-content-center">
-<div className="col-md-8">
-{/** categories */}
+  return (
+    <>
+      <Head>
+        <title>Geek Store - Where Developer Shopping</title>
+      </Head>
 
-<div className="row justify-content-between mb-3">
+      <LayoutWeb>
 
-<div className="col-md-6 col-6 text-start"><strong> Categories</strong></div>
+        {/* Slider */}
+        <Slider sliders={sliders} />
 
-<div className="col-md-6 col-6 text-end">
+        <div className="container mt-4 mb-5">
+          <div className="fade-in">
 
-<Link href="/categories"
+            {/* ================= CATEGORIES ================= */}
+            <div className="row justify-content-between mb-3">
+              <div className="col-md-6 col-6 text-start">
+                <strong>Categories</strong>
+              </div>
+              <div className="col-md-6 col-6 text-end">
+                <Link href="/categories" className="text-dark">
+                  <strong>
+                    See More <i className="fa fa-long-arrow-alt-right"></i>
+                  </strong>
+                </Link>
+              </div>
+            </div>
 
-className="text-dark"><strong>See More <i className="fa fa-long-arrow-alt-right"></i></strong></Link>
+            <div className="row justify-content-center">
+              {categories.length > 0 ? (
+                categories
+                  .filter(category => category?.slug)
+                  .map((category, index) => (
+                    <CardCategory
+                      key={category.id ?? index}
+                      category={category}
+                    />
+                  ))
+              ) : (
+                <p className="text-center text-muted">No categories available</p>
+              )}
+            </div>
 
-</div>
-</div>
+            {/* ================= PRODUCTS ================= */}
+            <div className="row justify-content-between mb-3 mt-4">
+              <div className="col-md-6 col-6 text-start">
+                <strong>Latest Products</strong>
+              </div>
+              <div className="col-md-6 col-6 text-end">
+                <Link href="/products" className="text-dark">
+                  <strong>
+                    See More <i className="fa fa-long-arrow-alt-right"></i>
+                  </strong>
+                </Link>
+              </div>
+            </div>
 
-<div className="row justify-content-center">
+            <div className="row mb-5">
+              {products.length > 0 ? (
+                products
+                  .filter(product => product?.slug)
+                  .map((product, index) => (
+                    <CardProduct
+                      key={product.id ?? index}
+                      product={product}
+                    />
+                  ))
+              ) : (
+                <p className="text-center text-muted">No products available</p>
+              )}
+            </div>
 
-{categories.map((category, index) =>
-(
-<CardCategory
-category={category} key={index} />
-))}
-</div>
-{/** products */}
-
-<div className="row justify-content-between mb-3 mt-4">
-
-<div className="col-md-6 col-6 text-start"><strong> Latest Products</strong></div>
-
-<div className="col-md-6 col-6 text-end">
-
-<Link href="/products"
-
-className="text-dark"><strong>See More <i className="fa fa-long-arrow-alt-right"></i></strong></Link>
-
-</div>
-</div>
-<div className="row mb-5">
-{products.map((product, index) => (
-<CardProduct product={product}
-key={index} />
-))}
-</div>
-</div>
-</div>
-</div>
-</div>
-</LayoutAccount>
-</>
-)
+          </div>
+        </div>
+      </LayoutWeb>
+    </>
+  );
 }
