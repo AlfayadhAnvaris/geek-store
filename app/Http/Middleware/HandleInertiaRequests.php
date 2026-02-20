@@ -39,13 +39,15 @@ class HandleInertiaRequests extends Middleware
 
     return array_merge(parent::share($request), [
         // authenticated user
-        'auth' => [
-            'user' => $user,
-            'permissions' => $user
-                ? $user->getPermissionArray()
-                : [],
-        ],
-
+      'auth' => [
+    'user' => $user,
+    'permissions' => $user
+        ? $user->getAllPermissions()
+            ->pluck('name')
+            ->values()
+            ->toArray()
+        : [],
+],
         // carts
         'dataCarts' => $user
             ? [

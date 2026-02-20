@@ -5,7 +5,7 @@ import React from "react";
 import LayoutAccount from "@/Layouts/Account";
 
 // import inertia
-import { Head, usePage } from "@inertiajs/inertia-react";
+import { Head, usePage } from "@inertiajs/react";
 
 // import format price
 import FormatPrice from "@/Utils/FormatPrice";
